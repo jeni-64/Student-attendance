@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ Modern Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .calculator {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 20px;
+      color: #333;
+      font-weight: 600;
+      font-size: 26px;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 28px;
+      text-align: right;
+      padding: 0 15px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 12px;
+      background: #f7f9fc;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.1);
+      color: #333;
+      font-weight: 500;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    #display:focus {
+      outline: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    input[type="button"] {
+      height: 60px;
+      font-size: 20px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    input[type="button"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    input[type="button"]:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    input.num {
+      background: #fff;
+      color: #333;
+    }
+
+    input.operator {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+
+    input.equals {
+      background: #4338ca;
+      color: white;
+      font-weight: bold;
+    }
+
+    input.clear {
+      background: #fee2e2;
+      color: #dc2626;
+      font-weight: bold;
+    }
+
+    /* Error state */
+    #display.error {
+      background: #fee2e2;
+      color: #dc2626;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 360px) {
+      .calculator {
+        padding: 15px;
+        max-width: 280px;
+      }
+      #display {
+        height: 50px;
+        font-size: 24px;
+      }
+      input[type="button"] {
+        height: 50px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>🧮 Calculator</h2>
+    <input id="display" type="text" disabled>
+    <div class="buttons">
+      <input type="button" class="num" value="7" onclick="add('7')">
+      <input type="button" class="num" value="8" onclick="add('8')">
+      <input type="button" class="num" value="9" onclick="add('9')">
+      <input type="button" class="operator" value="/" onclick="add('/')">
+
+      <input type="button" class="num" value="4" onclick="add('4')">
+      <input type="button" class="num" value="5" onclick="add('5')">
+      <input type="button" class="num" value="6" onclick="add('6')">
+      <input type="button" class="operator" value="*" onclick="add('*')">
+
+      <input type="button" class="num" value="1" onclick="add('1')">
+      <input type="button" class="num" value="2" onclick="add('2')">
+      <input type="button" class="num" value="3" onclick="add('3')">
+      <input type="button" class="operator" value="-" onclick="add('-')">
+
+      <input type="button" class="num" value="0" onclick="add('0')">
+      <input type="button" class="clear" value="C" onclick="clr()">
+      <input type="button" class="equals" value="=" onclick="calc()">
+      <input type="button" class="operator" value="+" onclick="add('+')">
+    </div>
+  </div>
+
+  <script>
+    function add(val) {
+      const display = document.getElementById('display');
+      display.classList.remove('error');
+      display.value += val;
+    }
+
+    function clr() {
+      document.getElementById('display').value = "";
+      document.getElementById('display').classList.remove('error');
+    }
+
+    function calc() {
+      const display = document.getElementById('display');
+      try {
+        // Prevent direct eval of empty or malformed input
+        if (display.value.trim() === "") return;
+        
+        // Safer evaluation (still not 100% safe, but better than raw eval)
+        display.value = Function('"use strict"; return (' + display.value + ')')();
+        display.classList.remove('error');
+      } catch (e) {
+        display.value = "Error";
+        display.classList.add('error');
+      }
+    }
+  </script>
+</body>
+</html>
